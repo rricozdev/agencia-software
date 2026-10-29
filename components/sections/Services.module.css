@@ -1,0 +1,163 @@
+.section {
+  padding: 0 0 var(--section-space);
+  background: var(--paper);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  min-height: 356px;
+  background: var(--brick);
+  color: var(--cream);
+}
+
+.introBody {
+  flex: 1;
+  padding: 38px 38px 32px;
+}
+
+.eyebrow {
+  margin-bottom: 16px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+.title {
+  max-width: 300px;
+  margin-bottom: 18px;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 2.7vw, 38px);
+  font-weight: 500;
+  font-stretch: 92%;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  color: var(--cream);
+}
+
+.text {
+  font-size: 16px;
+  line-height: 1.68;
+  color: rgba(248, 239, 225, 0.84);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-height: 356px;
+  padding: 36px 38px 30px;
+  background: var(--white);
+  scroll-margin-top: 80px;
+  transition: background-color 0.3s var(--ease-out);
+}
+
+.card:hover {
+  background: #fbf7f0;
+}
+
+.cardBody {
+  flex: 1;
+}
+
+.icon {
+  display: block;
+  margin-bottom: 26px;
+  color: var(--ink);
+}
+
+.icon svg {
+  width: 36px;
+  height: 36px;
+  stroke-width: 1.4;
+}
+
+.cardTitle {
+  margin-bottom: 16px;
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 500;
+  font-stretch: 94%;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.cardText {
+  margin-bottom: 24px;
+  font-size: 16px;
+  line-height: 1.68;
+  color: #3d3830;
+}
+
+.cardLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--brick);
+  line-height: 1.4;
+}
+
+.cardLink svg {
+  width: 17px;
+  height: 17px;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.cardLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cardLink:hover svg {
+  transform: translateX(4px);
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .introBody,
+  .card {
+    padding: 32px 30px 28px;
+  }
+}
+
+@media (max-width: 700px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .intro,
+  .card {
+    min-height: 0;
+  }
+
+  .introBody {
+    padding: 30px 24px 26px;
+  }
+
+  .card {
+    padding: 28px 24px 26px;
+  }
+
+  .icon {
+    margin-bottom: 20px;
+  }
+
+  .cardTitle {
+    font-size: 24px;
+  }
+}

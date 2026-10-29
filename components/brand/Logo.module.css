@@ -1,0 +1,83 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.light {
+  color: var(--cream);
+}
+
+.mark {
+  width: 33px;
+  height: 29px;
+  flex: none;
+  color: var(--brick);
+  transition: transform 0.35s var(--ease-out);
+}
+
+.light .mark {
+  color: var(--gold);
+}
+
+.fold {
+  stroke: var(--gold);
+}
+
+.word {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  font-stretch: 96%;
+  letter-spacing: 0.17em;
+  line-height: 1;
+  transform: translateY(1px);
+  white-space: nowrap;
+}
+
+.accent {
+  color: var(--brick);
+}
+
+.light .accent {
+  color: var(--gold);
+}
+
+.large {
+  gap: 16px;
+}
+
+.large .mark {
+  width: 48px;
+  height: 42px;
+}
+
+.large .word {
+  font-size: 25px;
+  letter-spacing: 0.18em;
+}
+
+.logoLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 2px;
+}
+
+.logoLink:hover .mark {
+  transform: translate(3px, -2px);
+}
+
+@media (max-width: 520px) {
+  .mark {
+    width: 30px;
+    height: 26px;
+  }
+
+  .word {
+    font-size: 15px;
+    letter-spacing: 0.14em;
+  }
+}
