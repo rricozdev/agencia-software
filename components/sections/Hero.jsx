@@ -31,7 +31,7 @@ export default function Hero() {
         >
           <Image
             src="/background.webp"
-            alt="Ilustración de un avión de papel dorado volando entre nubes sobre un cielo azul"
+            alt="Ilustración de un cohete de papel dorado volando entre nubes sobre un cielo azul"
             fill
             priority
             sizes="100vw"

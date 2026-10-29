@@ -1,5 +1,6 @@
 import "./globals.css";
 import { archivo, openSans } from "./fonts";
+import ScrollToTop from "@/components/ui/ScrollToTop";
 
 const title = "Zenkro — Diseño y desarrollo web";
 const description =
@@ -36,6 +37,18 @@ export const metadata = {
     index: true,
     follow: true,
   },
+  icons: {
+    icon: [
+      { url: "/icon_16.ico", sizes: "16x16", type: "image/x-icon" },
+      { url: "/icon_24.ico", sizes: "24x24", type: "image/x-icon" },
+      { url: "/icon_32.ico", sizes: "32x32", type: "image/x-icon" },
+      { url: "/icon_48.ico", sizes: "48x48", type: "image/x-icon" },
+      { url: "/icon_64.ico", sizes: "64x64", type: "image/x-icon" },
+      { url: "/icon_128.ico", sizes: "128x128", type: "image/x-icon" },
+      { url: "/icon_256.ico", sizes: "256x256", type: "image/x-icon" },
+    ],
+    shortcut: "/icon_32.ico",
+  },
 };
 
 export const viewport = {
@@ -53,6 +66,7 @@ export default function RootLayout({ children }) {
           Saltar al contenido
         </a>
         {children}
+        <ScrollToTop />
       </body>
     </html>
   );

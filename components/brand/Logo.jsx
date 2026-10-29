@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { GoRocket } from "react-icons/go";
 import styles from "./Logo.module.css";
 
 export default function Logo({
@@ -12,32 +13,7 @@ export default function Logo({
         large ? styles.large : ""
       } ${className}`}
     >
-      <svg
-        className={styles.mark}
-        viewBox="0 0 34 30"
-        fill="none"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <path
-          d="M3 13.5 31 2 20.5 28 14.5 17.5 3 13.5Z"
-          stroke="currentColor"
-          strokeWidth="1.7"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M14.5 17.5 31 2"
-          stroke="currentColor"
-          strokeWidth="1.7"
-          strokeLinejoin="round"
-        />
-        <path
-          className={styles.fold}
-          d="M14.5 17.5 12.2 24.8"
-          strokeWidth="1.7"
-          strokeLinecap="round"
-        />
-      </svg>
+      <GoRocket className={styles.mark} aria-hidden="true" />
       <span className={styles.word} aria-hidden="true">
         ZENKR<span className={styles.accent}>O</span>
       </span>

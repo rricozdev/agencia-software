@@ -1,0 +1,61 @@
+.button {
+  position: fixed;
+  right: clamp(18px, 3vw, 34px);
+  bottom: clamp(18px, 3vw, 34px);
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--cream-line);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--cream);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--ink) 22%, transparent);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition:
+    opacity 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out),
+    background-color 0.25s var(--ease-out),
+    visibility 0s linear 0.25s;
+}
+
+.button.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition:
+    opacity 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out),
+    background-color 0.25s var(--ease-out),
+    visibility 0s linear 0s;
+}
+
+.button:hover {
+  background: var(--sky-deep);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button svg {
+  width: 22px;
+  height: 22px;
+}
+
+@media (max-width: 520px) {
+  .button {
+    width: 46px;
+    height: 46px;
+  }
+
+  .button svg {
+    width: 20px;
+    height: 20px;
+  }
+}
