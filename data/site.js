@@ -61,9 +61,9 @@ export const services = [
   {
     slug: "identidad",
     icon: "pen",
-    title: "Identidad de marca",
+    title: "Identidad digital",
     description:
-      "Definimos la voz y el sistema visual que hacen reconocible tu negocio en todos los canales, del logotipo a la web.",
+      "Definimos la voz, la paleta y el sistema visual que hacen reconocible tu negocio en todos los canales digitales, desde las redes hasta la web.",
     cta: "Hablemos de esto",
   },
   {

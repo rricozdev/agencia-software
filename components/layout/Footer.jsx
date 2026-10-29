@@ -1,8 +1,27 @@
 import Link from "next/link";
 import { FiArrowUp } from "react-icons/fi";
+import { FaFacebookF, FaLinkedinIn, FaWhatsapp } from "react-icons/fa6";
 import Logo from "@/components/brand/Logo";
 import { navLinks, services } from "@/data/site";
 import styles from "./Footer.module.css";
+
+const socialLinks = [
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/profile.php?id=61591289406893",
+    Icon: FaFacebookF,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/ricardo-ricoz/",
+    Icon: FaLinkedinIn,
+  },
+  {
+    label: "WhatsApp",
+    href: "https://wa.me/573115201344",
+    Icon: FaWhatsapp,
+  },
+];
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -71,7 +90,21 @@ export default function Footer() {
 
         <div className={styles.bottom}>
           <p>© {year} Zenkro. Todos los derechos reservados.</p>
-        <p className={styles.credit}>Diseñado y desarrollado por Zenkro.</p>
+          <div className={styles.socials} aria-label="Redes sociales">
+            {socialLinks.map(({ label, href, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                className={styles.socialLink}
+                aria-label={label}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+          <p className={styles.credit}>Diseñado y desarrollado por Zenkro.</p>
         </div>
       </div>
     </footer>
