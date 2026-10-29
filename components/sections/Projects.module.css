@@ -1,5 +1,5 @@
 .section {
-  padding: 0 0 var(--section-space);
+  padding: clamp(56px, 6vw, 88px) 0 var(--section-space);
   background: var(--ink);
   color: var(--cream);
 }
