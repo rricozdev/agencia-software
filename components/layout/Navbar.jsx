@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { FiMenu } from "react-icons/fi";
 import { navLinks } from "@/data/site";
@@ -11,14 +11,24 @@ import styles from "./Navbar.module.css";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const menuButtonRef = useRef(null);
   const reduceMotion = useReducedMotion();
 
   const closeMenu = useCallback(() => setIsOpen(false), []);
 
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 12);
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <>
-      <header className={styles.header}>
+      <header className={`${styles.header} ${isScrolled ? styles.scrolled : ""}`}>
         <motion.div
           className={`container ${styles.inner}`}
           initial={reduceMotion ? false : { opacity: 0, y: -10 }}
@@ -54,7 +64,7 @@ export default function Navbar() {
           </div>
 
           <div className={styles.cta}>
-            <Button href="#contacto" className={styles.navCta}>
+            <Button href="#contacto" className={styles.navCta} icon={false}>
               Hablemos
             </Button>
           </div>

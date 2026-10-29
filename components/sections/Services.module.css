@@ -57,7 +57,7 @@
   min-height: 356px;
   padding: 36px 38px 30px;
   background: var(--white);
-  scroll-margin-top: 80px;
+  scroll-margin-top: calc(var(--nav-height) + 16px);
   transition: background-color 0.3s var(--ease-out);
 }
 

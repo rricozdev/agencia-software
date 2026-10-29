@@ -13,7 +13,7 @@ export default function Button({
   type = "button",
   ...rest
 }) {
-  const Icon = icon === "down" ? FiArrowDown : FiArrowRight;
+  const Icon = icon === false ? null : icon === "down" ? FiArrowDown : FiArrowRight;
 
   const classes = [
     styles.button,
@@ -28,9 +28,11 @@ export default function Button({
   const content = (
     <>
       <span className={styles.label}>{children}</span>
-      <span className={styles.icon} aria-hidden="true">
-        <Icon />
-      </span>
+      {Icon && (
+        <span className={styles.icon} aria-hidden="true">
+          <Icon />
+        </span>
+      )}
     </>
   );
 
