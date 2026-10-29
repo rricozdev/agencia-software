@@ -14,16 +14,16 @@
   width: 33px;
   height: 29px;
   flex: none;
-  color: var(--brick);
+  color: var(--sky-deep);
   transition: transform 0.35s var(--ease-out);
 }
 
 .light .mark {
-  color: var(--gold);
+  color: var(--amber);
 }
 
 .fold {
-  stroke: var(--gold);
+  stroke: var(--amber);
 }
 
 .word {
@@ -38,11 +38,11 @@
 }
 
 .accent {
-  color: var(--brick);
+  color: var(--sky-deep);
 }
 
 .light .accent {
-  color: var(--gold);
+  color: var(--amber);
 }
 
 .large {

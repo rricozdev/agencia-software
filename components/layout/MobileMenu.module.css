@@ -16,7 +16,7 @@
   justify-content: space-between;
   min-height: 88px;
   padding: 18px var(--gutter);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--ink-line);
 }
 
 .close {
@@ -24,7 +24,7 @@
   place-items: center;
   width: 48px;
   height: 48px;
-  border: 1px solid rgba(21, 18, 14, 0.35);
+  border: 1px solid var(--ink-line);
   border-radius: 50%;
   color: var(--ink);
   transition:
@@ -57,11 +57,11 @@
 }
 
 .item {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--ink-line);
 }
 
 .item:first-child {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--ink-line);
 }
 
 .link {
@@ -81,7 +81,7 @@
 }
 
 .link:hover {
-  color: var(--brick);
+  color: var(--sky-deep);
   padding-left: 8px;
 }
 
@@ -90,7 +90,7 @@
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.14em;
-  color: var(--brick);
+  color: var(--sky-deep);
 }
 
 .bottom {
@@ -100,14 +100,14 @@
   justify-content: space-between;
   gap: 20px;
   padding: 26px var(--gutter) 36px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--ink-line);
 }
 
 .note {
   max-width: 340px;
   font-size: 14px;
   line-height: 1.5;
-  color: var(--muted);
+  color: var(--ink-soft);
 }
 
 .contact {
@@ -116,7 +116,7 @@
   gap: 10px;
   font-size: 15px;
   font-weight: 600;
-  color: var(--brick);
+  color: var(--sky-deep);
 }
 
 .contact svg {

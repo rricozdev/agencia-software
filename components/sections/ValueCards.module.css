@@ -11,15 +11,18 @@
 }
 
 .ink {
-  background: var(--charcoal);
+  --card-fg: var(--cream);
+  background: var(--ink);
 }
 
-.brick {
-  background: var(--brick);
+.amber {
+  --card-fg: var(--ink);
+  background: var(--amber);
 }
 
-.clay {
-  background: var(--clay);
+.sky {
+  --card-fg: var(--white);
+  background: var(--sky-deep);
 }
 
 .body {
@@ -36,13 +39,14 @@
   line-height: 1.25;
   letter-spacing: 0.005em;
   text-transform: uppercase;
-  color: var(--cream);
+  color: var(--card-fg);
 }
 
 .text {
   font-size: 16px;
   line-height: 1.68;
-  color: rgba(248, 239, 225, 0.92);
+  color: var(--card-fg);
+  opacity: 1;
 }
 
 .link {

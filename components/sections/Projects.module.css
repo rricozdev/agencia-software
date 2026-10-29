@@ -1,6 +1,7 @@
 .section {
   padding: 0 0 var(--section-space);
-  background: var(--paper);
+  background: var(--ink);
+  color: var(--cream);
 }
 
 .head {
@@ -15,7 +16,7 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--brick);
+  color: var(--amber);
 }
 
 .title {
@@ -25,6 +26,7 @@
   font-stretch: 90%;
   line-height: 1.02;
   letter-spacing: -0.04em;
+  color: var(--cream);
 }
 
 .intro {
@@ -32,7 +34,7 @@
   margin: 18px auto 0;
   font-size: 17px;
   line-height: 1.65;
-  color: var(--muted);
+  color: var(--cream-soft);
 }
 
 .list {
@@ -53,7 +55,7 @@
 }
 
 .cardLink:focus-visible {
-  outline: 3px solid var(--brick);
+  outline: 3px solid var(--amber);
   outline-offset: 5px;
 }
 
@@ -62,10 +64,10 @@
   flex-direction: column;
   width: 100%;
   overflow: hidden;
-  border: 1px solid #2c2720;
+  border: 1px solid var(--cream-line);
   border-radius: var(--radius);
-  background: var(--charcoal-deep);
-  color: var(--cream);
+  background: var(--cream);
+  color: var(--ink);
   transition:
     transform 0.35s var(--ease-out),
     border-color 0.35s var(--ease-out);
@@ -73,14 +75,14 @@
 
 .cardLink:hover .cardInner {
   transform: translateY(-4px);
-  border-color: var(--gold);
+  border-color: var(--amber);
 }
 
 .visual {
   position: relative;
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  background: #d9d2c6;
+  background: var(--sky-soft);
 }
 
 .image {
@@ -104,7 +106,7 @@
   border-radius: 50%;
   background: var(--cream);
   color: var(--ink);
-  box-shadow: 0 4px 18px rgba(21, 18, 14, 0.18);
+  box-shadow: 0 4px 18px color-mix(in srgb, var(--ink) 18%, transparent);
   transition:
     background-color 0.25s var(--ease-out),
     transform 0.3s var(--ease-out);
@@ -116,7 +118,7 @@
 }
 
 .cardLink:hover .externalIcon {
-  background: var(--gold);
+  background: var(--amber);
   transform: translate(2px, -2px);
 }
 
@@ -134,7 +136,7 @@
   letter-spacing: 0.14em;
   line-height: 1.5;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--sky-deep);
 }
 
 .projectTitle {
@@ -145,13 +147,13 @@
   font-stretch: 92%;
   line-height: 1.06;
   letter-spacing: -0.035em;
-  color: var(--cream);
+  color: var(--ink);
 }
 
 .description {
   font-size: 15.5px;
   line-height: 1.64;
-  color: var(--muted-dark);
+  color: var(--ink-soft);
 }
 
 .footer {
@@ -161,7 +163,7 @@
   gap: 14px;
   margin-top: auto;
   padding-top: 24px;
-  border-top: 1px solid var(--line-dark);
+  border-top: 1px solid var(--ink-line);
 }
 
 .domain {
@@ -169,7 +171,7 @@
   overflow: hidden;
   font-size: 12px;
   line-height: 1.4;
-  color: rgba(248, 239, 225, 0.5);
+  color: var(--ink-soft);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -181,8 +183,8 @@
   flex: none;
   padding: 9px 10px 9px 15px;
   border-radius: 5px;
-  background: var(--cream);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--cream);
   font-size: 13px;
   font-weight: 600;
   line-height: 1.2;
@@ -195,8 +197,8 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: var(--ink);
-  color: var(--cream);
+  background: var(--cream);
+  color: var(--ink);
   transition: transform 0.3s var(--ease-out);
 }
 
@@ -206,7 +208,8 @@
 }
 
 .cardLink:hover .visit {
-  background: var(--gold);
+  background: var(--amber);
+  color: var(--ink);
 }
 
 .cardLink:hover .visitIcon {

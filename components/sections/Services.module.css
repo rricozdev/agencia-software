@@ -1,22 +1,22 @@
 .section {
   padding: 0 0 var(--section-space);
-  background: var(--paper);
+  background: var(--cream);
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
-  border: 1px solid var(--line);
-  background: var(--line);
+  border: 1px solid var(--ink-line);
+  background: var(--ink-line);
 }
 
 .intro {
   display: flex;
   flex-direction: column;
   min-height: 356px;
-  background: var(--brick);
-  color: var(--cream);
+  background: var(--sky-deep);
+  color: var(--white);
 }
 
 .introBody {
@@ -30,7 +30,7 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--gold-soft);
+  color: var(--cream);
 }
 
 .title {
@@ -42,13 +42,13 @@
   font-stretch: 92%;
   line-height: 1.06;
   letter-spacing: -0.035em;
-  color: var(--cream);
+  color: var(--white);
 }
 
 .text {
   font-size: 16px;
   line-height: 1.68;
-  color: rgba(248, 239, 225, 0.84);
+  color: var(--cream);
 }
 
 .card {
@@ -62,7 +62,7 @@
 }
 
 .card:hover {
-  background: #fbf7f0;
+  background: var(--sky-soft);
 }
 
 .cardBody {
@@ -95,7 +95,7 @@
   margin-bottom: 24px;
   font-size: 16px;
   line-height: 1.68;
-  color: #3d3830;
+  color: var(--ink-soft);
 }
 
 .cardLink {
@@ -105,7 +105,7 @@
   align-self: flex-start;
   font-size: 15px;
   font-weight: 600;
-  color: var(--brick);
+  color: var(--sky-deep);
   line-height: 1.4;
 }
 
@@ -116,6 +116,7 @@
 }
 
 .cardLink:hover {
+  color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
