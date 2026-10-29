@@ -47,7 +47,7 @@ export default function StudioBand() {
                 boceto al último detalle.
               </p>
             </div>
-            <ArrowLink href="#servicios" tone="charcoal">
+            <ArrowLink href="#servicios" tone="sky">
               Nuestro enfoque
             </ArrowLink>
           </div>

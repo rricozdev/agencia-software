@@ -40,7 +40,7 @@ export default function Services() {
                 entre medias para que tú puedas ocuparte de tu negocio.
               </p>
             </div>
-            <ArrowLink href="#contacto" tone="brick">
+            <ArrowLink href="#contacto" tone="amber">
               Cuéntanos tu proyecto
             </ArrowLink>
           </Reveal>

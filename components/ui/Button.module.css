@@ -1,7 +1,7 @@
 .button {
   --btn-bg: var(--ink);
   --btn-color: var(--cream);
-  --btn-hover: var(--brick);
+  --btn-hover: var(--sky-strong);
   --btn-icon-bg: var(--cream);
   --btn-icon-color: var(--ink);
 
@@ -28,8 +28,12 @@
   background: var(--btn-hover);
 }
 
+.button:active {
+  transform: translateY(1px);
+}
+
 .button:disabled {
-  cursor: wait;
+  cursor: not-allowed;
   opacity: 0.62;
 }
 
@@ -77,15 +81,17 @@
 .light {
   --btn-bg: var(--cream);
   --btn-color: var(--ink);
-  --btn-hover: var(--gold-soft);
+  --btn-hover: var(--amber);
   --btn-icon-bg: var(--ink);
   --btn-icon-color: var(--cream);
 }
 
-.brick {
-  --btn-bg: var(--brick);
-  --btn-color: var(--cream);
-  --btn-hover: var(--ink);
+.amber {
+  --btn-bg: var(--amber);
+  --btn-color: var(--ink);
+  --btn-hover: var(--amber-strong);
+  --btn-icon-bg: var(--ink);
+  --btn-icon-color: var(--amber);
 }
 
 .ghost {
