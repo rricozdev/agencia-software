@@ -11,8 +11,8 @@
 }
 
 .mark {
-  width: 33px;
-  height: 29px;
+  width: 31px;
+  height: 31px;
   flex: none;
   color: var(--sky-deep);
   transition: transform 0.35s var(--ease-out);
@@ -20,10 +20,6 @@
 
 .light .mark {
   color: var(--amber);
-}
-
-.fold {
-  stroke: var(--amber);
 }
 
 .word {
@@ -50,7 +46,7 @@
 }
 
 .large .mark {
-  width: 48px;
+  width: 42px;
   height: 42px;
 }
 
@@ -72,8 +68,8 @@
 
 @media (max-width: 520px) {
   .mark {
-    width: 30px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
   }
 
   .word {

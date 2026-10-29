@@ -1,8 +1,21 @@
 .header {
-  position: absolute;
+  position: fixed;
   inset: 0 0 auto;
   z-index: 40;
   pointer-events: none;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.3s var(--ease-out),
+    border-color 0.3s var(--ease-out),
+    box-shadow 0.3s var(--ease-out);
+}
+
+.scrolled {
+  background: color-mix(in srgb, var(--cream) 92%, transparent);
+  border-bottom-color: var(--ink-line);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--ink) 8%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
 }
 
 .inner {
@@ -67,9 +80,12 @@
 }
 
 .navCta {
-  min-height: 68px;
-  min-width: 214px;
-  padding-left: 28px;
+  min-height: 52px;
+  min-width: 152px;
+  padding-left: 22px;
+  padding-right: 22px;
+  justify-content: center;
+  font-size: 14px;
 }
 
 .menuButton {
@@ -99,9 +115,9 @@
   }
 
   .navCta {
-    min-width: 180px;
-    min-height: 62px;
-    font-size: 14px;
+    min-width: 138px;
+    min-height: 48px;
+    font-size: 13px;
   }
 }
 
