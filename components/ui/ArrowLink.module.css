@@ -7,7 +7,7 @@
   padding: 16px 24px;
   border-radius: 5px;
   background: var(--bar-bg);
-  color: var(--cream);
+  color: var(--bar-fg, var(--cream));
   font-size: 16px;
   font-weight: 600;
   line-height: 1.25;
@@ -18,6 +18,11 @@
   background: var(--bar-hover);
 }
 
+.link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
 .circle {
   display: grid;
   place-items: center;
@@ -25,8 +30,8 @@
   height: 40px;
   flex: none;
   border-radius: 50%;
-  background: var(--cream);
-  color: var(--ink);
+  background: var(--bar-icon-bg, var(--cream));
+  color: var(--bar-icon-fg, var(--ink));
   transition: transform 0.3s var(--ease-out);
 }
 
@@ -41,20 +46,22 @@
 
 .ink {
   --bar-bg: var(--ink);
-  --bar-hover: #2f2a23;
+  --bar-hover: var(--sky-strong);
+  --bar-fg: var(--cream);
 }
 
-.brick {
-  --bar-bg: var(--brick-deep);
-  --bar-hover: #5c2110;
+.amber {
+  --bar-bg: var(--amber);
+  --bar-hover: var(--amber-strong);
+  --bar-fg: var(--ink);
+  --bar-icon-bg: var(--ink);
+  --bar-icon-fg: var(--amber);
 }
 
-.clay {
-  --bar-bg: var(--clay-deep);
-  --bar-hover: #6b3223;
-}
-
-.charcoal {
-  --bar-bg: #1a1713;
-  --bar-hover: #0e0c0a;
+.sky {
+  --bar-bg: var(--sky-deep);
+  --bar-hover: var(--sky-strong);
+  --bar-fg: var(--white);
+  --bar-icon-bg: var(--white);
+  --bar-icon-fg: var(--sky-deep);
 }

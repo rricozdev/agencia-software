@@ -49,7 +49,7 @@
 }
 
 .navLink:hover {
-  color: var(--brick);
+  color: var(--ink);
 }
 
 .navLink:hover::after {

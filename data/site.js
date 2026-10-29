@@ -21,7 +21,7 @@ export const values = [
       "Cada sección tiene una intención: guiar al visitante, resolver sus dudas y llevarlo al siguiente paso sin fricción.",
     cta: "Explora el desarrollo",
     href: "#servicios",
-    tone: "brick",
+    tone: "amber",
   },
   {
     title: "Hecho para rendir",
@@ -29,7 +29,7 @@ export const values = [
       "Cuidamos el detalle técnico, la accesibilidad y el rendimiento para que tu web funcione hoy y siga funcionando mañana.",
     cta: "Explora el rendimiento",
     href: "#servicios",
-    tone: "clay",
+    tone: "sky",
   },
 ];
 

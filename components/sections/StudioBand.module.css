@@ -1,13 +1,13 @@
 .section {
   padding: var(--section-space) 0 calc(var(--section-space) * 0.85);
-  background: var(--paper);
+  background: var(--cream);
 }
 
 .panel {
   display: grid;
   grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr);
-  background: var(--white);
-  box-shadow: 0 0 0 1px rgba(21, 18, 14, 0.03);
+  background: var(--cream);
+  box-shadow: 0 0 0 1px var(--ink-line);
 }
 
 .brandSide {
@@ -36,7 +36,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-top: 48px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--ink-line);
 }
 
 .discipline {
@@ -44,7 +44,7 @@
   flex-direction: column;
   gap: 10px;
   padding: 18px 14px 0 0;
-  border-right: 1px solid var(--line);
+  border-right: 1px solid var(--ink-line);
 }
 
 .discipline:last-child {
@@ -60,7 +60,7 @@
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.16em;
-  color: var(--brick);
+  color: var(--sky-deep);
 }
 
 .label {
@@ -73,7 +73,7 @@
 .info {
   display: flex;
   flex-direction: column;
-  background: var(--charcoal);
+  background: var(--ink);
   color: var(--cream);
 }
 
@@ -88,7 +88,7 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--amber);
 }
 
 .title {
@@ -106,7 +106,7 @@
 .text {
   font-size: 16px;
   line-height: 1.7;
-  color: var(--muted-dark);
+  color: var(--cream-soft);
 }
 
 @media (max-width: 1000px) {
@@ -161,7 +161,7 @@
 
   .discipline {
     padding: 14px 10px 14px 0;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--ink-line);
   }
 
   .discipline:nth-child(2) {

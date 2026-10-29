@@ -1,6 +1,6 @@
 .section {
   padding: var(--section-space) 0;
-  background: var(--white);
+  background: var(--cream);
 }
 
 .head {
@@ -15,7 +15,7 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--brick);
+  color: var(--sky-deep);
 }
 
 .title {
@@ -33,7 +33,7 @@
   margin: 20px auto 0;
   font-size: 18px;
   line-height: 1.65;
-  color: var(--muted);
+  color: var(--ink-soft);
 }
 
 .formWrap {
@@ -62,15 +62,15 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #3d3830;
+  color: var(--ink);
 }
 
 .input,
 .textarea {
   width: 100%;
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  background: #fbf9f5;
+  border: 1px solid var(--ink-line);
+  border-radius: var(--radius);
+  background: var(--white);
   padding: 15px 16px;
   font-family: var(--font-body);
   font-size: 16px;
@@ -92,36 +92,42 @@
 
 .input::placeholder,
 .textarea::placeholder {
-  color: #9b9489;
+  color: var(--ink-soft);
+}
+
+.input:hover,
+.textarea:hover {
+  border-color: var(--ink-soft);
 }
 
 .input:focus,
 .textarea:focus {
   outline: none;
-  border-color: var(--brick);
+  border-color: var(--sky-deep);
   background: var(--white);
-  box-shadow: 0 0 0 1px var(--brick);
+  box-shadow: 0 0 0 2px var(--sky-deep);
 }
 
 .input[aria-invalid="true"],
 .textarea[aria-invalid="true"] {
-  border-color: #a52a1e;
+  border-color: var(--sky-deep);
+  background: var(--sky-soft);
 }
 
 .error {
   font-size: 13px;
   line-height: 1.45;
-  color: #9f2518;
+  color: var(--ink);
 }
 
 .submitError {
   grid-column: 1 / -1;
   padding: 14px 16px;
-  border: 1px solid #d5b4ab;
-  background: #fbf1ee;
+  border: 1px solid var(--sky-deep);
+  background: var(--sky-soft);
   font-size: 14px;
   line-height: 1.5;
-  color: #8f2115;
+  color: var(--ink);
 }
 
 .actions {
@@ -138,15 +144,15 @@
   max-width: 340px;
   font-size: 13px;
   line-height: 1.5;
-  color: var(--muted);
+  color: var(--ink-soft);
 }
 
 .success {
   max-width: 640px;
   margin: 0 auto;
   padding: 52px 40px 46px;
-  border: 1px solid var(--line);
-  background: #fbf9f5;
+  border: 1px solid var(--ink-line);
+  background: var(--white);
   text-align: center;
 }
 
@@ -157,7 +163,7 @@
   height: 64px;
   margin: 0 auto 22px;
   border-radius: 50%;
-  background: var(--gold);
+  background: var(--amber);
   color: var(--ink);
 }
 
@@ -181,14 +187,14 @@
   margin: 0 auto 26px;
   font-size: 16px;
   line-height: 1.65;
-  color: var(--muted);
+  color: var(--ink-soft);
 }
 
 .reset {
   padding: 0;
   font-size: 14px;
   font-weight: 600;
-  color: var(--brick);
+  color: var(--sky-deep);
   text-decoration: underline;
   text-underline-offset: 4px;
 }

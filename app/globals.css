@@ -1,21 +1,17 @@
 :root {
-  --ink: #15120e;
-  --ink-soft: #2c2822;
-  --charcoal: #35312b;
-  --charcoal-deep: #211e19;
-  --brick: #8a3822;
-  --brick-deep: #712b17;
-  --clay: #9a4f3b;
-  --clay-deep: #803d2c;
-  --cream: #f8efe1;
-  --paper: #f1eee8;
-  --white: #ffffff;
-  --line: #ded8cd;
-  --line-dark: rgba(248, 239, 225, 0.16);
-  --gold: #dca63d;
-  --gold-soft: #f0c97a;
-  --muted: #6c665d;
-  --muted-dark: rgba(248, 239, 225, 0.68);
+  --ink: #171411;
+  --cream: #F7EEE0;
+  --amber: #F2B33D;
+  --sky-deep: #1F6F9A;
+  --sky-soft: #BFE6F7;
+  --white: #FFFFFF;
+
+  --ink-soft: color-mix(in srgb, var(--ink) 72%, var(--cream));
+  --cream-soft: color-mix(in srgb, var(--cream) 76%, transparent);
+  --ink-line: color-mix(in srgb, var(--ink) 16%, transparent);
+  --cream-line: color-mix(in srgb, var(--cream) 22%, transparent);
+  --amber-strong: color-mix(in srgb, var(--amber) 84%, var(--ink));
+  --sky-strong: color-mix(in srgb, var(--sky-deep) 84%, var(--ink));
 
   --font-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
   --font-body: var(--font-open-sans), "Helvetica Neue", Arial, sans-serif;
@@ -23,7 +19,7 @@
   --container: 1320px;
   --gutter: clamp(20px, 4.2vw, 60px);
   --section-space: clamp(76px, 9vw, 132px);
-  --radius: 2px;
+  --radius: 5px;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -42,7 +38,7 @@ html {
 body {
   margin: 0;
   padding: 0;
-  background: var(--paper);
+  background: var(--cream);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 18px;
@@ -95,12 +91,12 @@ button {
 }
 
 ::selection {
-  background: var(--gold);
+  background: var(--amber);
   color: var(--ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--brick);
+  outline: 2px solid var(--sky-deep);
   outline-offset: 3px;
   border-radius: 1px;
 }
@@ -125,7 +121,7 @@ section[id] {
 
 .skipLink:focus-visible {
   transform: translateY(0);
-  outline-color: var(--gold);
+  outline-color: var(--amber);
 }
 
 .container {

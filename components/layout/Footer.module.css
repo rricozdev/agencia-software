@@ -1,6 +1,6 @@
 .footer {
   padding-top: clamp(60px, 7vw, 88px);
-  background: #1b1814;
+  background: var(--ink);
   color: var(--cream);
 }
 
@@ -24,7 +24,7 @@
   margin-top: 22px;
   font-size: 15px;
   line-height: 1.68;
-  color: var(--muted-dark);
+  color: var(--cream-soft);
 }
 
 .columnTitle {
@@ -35,7 +35,7 @@
   font-stretch: 96%;
   letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--amber);
 }
 
 .links {
@@ -50,7 +50,7 @@
   padding: 2px 0;
   font-size: 15px;
   line-height: 1.5;
-  color: rgba(248, 239, 225, 0.68);
+  color: var(--cream-soft);
   transition: color 0.2s ease;
 }
 
@@ -68,7 +68,7 @@
   padding: 2px 0;
   font-size: 15px;
   line-height: 1.5;
-  color: rgba(248, 239, 225, 0.68);
+  color: var(--cream-soft);
   transition: color 0.2s ease;
 }
 
@@ -87,7 +87,7 @@
 }
 
 .footer :focus-visible {
-  outline-color: var(--gold);
+  outline-color: var(--amber);
 }
 
 .bottom {
@@ -97,14 +97,14 @@
   justify-content: space-between;
   gap: 12px 24px;
   padding: 22px 0 26px;
-  border-top: 1px solid var(--line-dark);
+  border-top: 1px solid var(--cream-line);
   font-size: 13px;
   line-height: 1.5;
-  color: rgba(248, 239, 225, 0.6);
+  color: var(--cream-soft);
 }
 
 .credit {
-  color: rgba(248, 239, 225, 0.55);
+  color: var(--cream-soft);
 }
 
 @media (max-width: 900px) {
