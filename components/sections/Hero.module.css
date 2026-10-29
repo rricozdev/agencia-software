@@ -102,20 +102,19 @@
 
 @media (max-width: 1080px) {
   .media {
-    position: relative;
-    order: 2;
-    height: clamp(280px, 45vw, 420px);
-    margin-top: 6px;
+    position: absolute;
+    inset: 0 0 auto;
+    height: clamp(560px, 58vw, 680px);
   }
 
   .image {
-    object-position: 76% 46%;
+    object-position: 82% 30%;
   }
+
   .inner {
-    order: 1;
     min-height: auto;
     padding-top: 138px;
-    padding-bottom: 26px;
+    padding-bottom: 70px;
   }
 
   .copy {
@@ -132,7 +131,6 @@
   }
 
   .cards {
-    order: 3;
     margin-top: clamp(-56px, -5vw, -34px);
   }
 }
@@ -168,11 +166,11 @@
   }
 
   .media {
-    height: clamp(230px, 62vw, 310px);
+    height: clamp(480px, 128vw, 620px);
   }
 
   .image {
-    object-position: 78% 44%;
+    object-position: 82% 28%;
   }
 
   .cards {

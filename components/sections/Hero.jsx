@@ -30,7 +30,7 @@ export default function Hero() {
           transition={{ duration: 1.5, ease }}
         >
           <Image
-            src="/bg.webp"
+            src="/background.webp"
             alt="Ilustración de un avión de papel dorado volando entre nubes sobre un cielo azul"
             fill
             priority
@@ -48,8 +48,7 @@ export default function Hero() {
           </motion.p>
 
           <motion.h1 id="hero-title" className={styles.title} {...fadeUp(0.12)}>
-            <span>Tu web tiene</span>{" "}
-            <span>un trabajo que hacer.</span>
+            <span>Tu web tiene</span> <span>un trabajo que hacer.</span>
           </motion.h1>
 
           <motion.p className={styles.lead} {...fadeUp(0.22)}>
