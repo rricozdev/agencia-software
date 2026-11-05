@@ -1,3 +1,7 @@
+export const site = {
+  whatsapp: "573115201344",
+};
+
 export const navLinks = [
   { label: "Inicio", href: "#inicio" },
   { label: "Estudio", href: "#estudio" },
@@ -85,7 +89,7 @@ export const projects = [
       "Fabricante de envases PET en México. Un sitio con catálogo de productos, servicios y proyectos a medida.",
     url: "https://www.envasesbh.mx/",
     domain: "envasesbh.mx",
-    image: "/proyectos/envases-bh.webp",
+    image: "/proyectos/envases_bh.webp",
     imageAlt:
       "Portada del sitio de Envases BH con envases PET y su menú de navegación",
   },
@@ -97,7 +101,7 @@ export const projects = [
       "Distribuidor de envases PET al mayoreo. Catálogo de botellas, frascos y tapas, información de sucursales y contacto.",
     url: "https://www.envaseslamerced.mx/",
     domain: "envaseslamerced.mx",
-    image: "/proyectos/envases-la-merced.webp",
+    image: "/proyectos/envases_la_merced.webp",
     imageAlt:
       "Portada del sitio de Envases La Merced con botellas PET y su menú de navegación",
   },
@@ -109,7 +113,7 @@ export const projects = [
       "Renta de equipo y mobiliario para eventos en CDMX y Área Metropolitana: carpas, mesas, sillas y equipo de cocina.",
     url: "https://experienciasgadolrentas.com.mx/",
     domain: "experienciasgadolrentas.com.mx",
-    image: "/proyectos/experiencias-gadol.webp",
+    image: "/proyectos/experiencias_gadol.webp",
     imageAlt:
       "Portada del sitio de Experiencias Gadol Rentas con una carpa iluminada para eventos",
   },
