@@ -120,16 +120,6 @@
   color: var(--ink);
 }
 
-.submitError {
-  grid-column: 1 / -1;
-  padding: 14px 16px;
-  border: 1px solid var(--sky-deep);
-  background: var(--sky-soft);
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--ink);
-}
-
 .actions {
   grid-column: 1 / -1;
   display: flex;
@@ -188,6 +178,43 @@
   font-size: 16px;
   line-height: 1.65;
   color: var(--ink-soft);
+}
+
+.successText strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.successActions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.whatsappLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s var(--ease-out);
+}
+
+.whatsappLink svg {
+  width: 18px;
+  height: 18px;
+}
+
+.whatsappLink:hover {
+  background: var(--sky-deep);
 }
 
 .reset {

@@ -1,19 +1,46 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { FiCheckCircle } from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa6";
 import Button from "@/components/ui/Button";
 import Reveal from "@/components/ui/Reveal";
+import { useToast } from "@/components/ui/Toast";
+import { site } from "@/data/site";
 import styles from "./Contact.module.css";
 
 const initialValues = { name: "", email: "", message: "" };
+
+function buildWhatsAppMessage(values) {
+  return [
+    `Hola, soy ${values.name.trim()}.`,
+    `Mi correo: ${values.email.trim()}`,
+    "",
+    values.message.trim(),
+  ].join("\n");
+}
+
+function buildWhatsAppUrl(values) {
+  const text = encodeURIComponent(buildWhatsAppMessage(values));
+  return `https://wa.me/${site.whatsapp}?text=${text}`;
+}
+
+function openWhatsApp(url) {
+  const link = document.createElement("a");
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
 
 export default function Contact() {
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
-  const [submitError, setSubmitError] = useState("");
+  const [whatsappUrl, setWhatsappUrl] = useState("");
   const fieldRefs = useRef({});
+  const { toast } = useToast();
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -51,14 +78,11 @@ export default function Contact() {
     return nextErrors;
   };
 
-  const handleSubmit = async (event) => {
+  const handleSubmit = (event) => {
     event.preventDefault();
-
-    if (status === "sending") return;
 
     const nextErrors = validate();
     setErrors(nextErrors);
-    setSubmitError("");
 
     const firstError = ["name", "email", "message"].find(
       (field) => nextErrors[field]
@@ -66,45 +90,21 @@ export default function Contact() {
 
     if (firstError) {
       fieldRefs.current[firstError]?.focus();
+      toast.error("Revisa el formulario", {
+        message: nextErrors[firstError],
+      });
       return;
     }
 
-    setStatus("sending");
+    const url = buildWhatsAppUrl(values);
+    setWhatsappUrl(url);
+    setStatus("success");
 
-    try {
-      const response = await fetch("/api/contacto", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      });
+    openWhatsApp(url);
 
-      const data = await response.json().catch(() => ({}));
-
-      if (!response.ok) {
-        if (data.errors) {
-          setErrors((current) => ({ ...current, ...data.errors }));
-          const firstServerError = ["name", "email", "message"].find(
-            (field) => data.errors[field]
-          );
-          if (firstServerError) {
-            fieldRefs.current[firstServerError]?.focus();
-          }
-        }
-
-        setSubmitError(
-          data.message || "No hemos podido enviar el mensaje. Inténtalo de nuevo."
-        );
-        setStatus("idle");
-        return;
-      }
-
-      setStatus("success");
-    } catch {
-      setSubmitError(
-        "No hemos podido conectar con el servidor. Inténtalo de nuevo."
-      );
-      setStatus("idle");
-    }
+    toast.success("Abriendo WhatsApp", {
+      message: "Revisa el mensaje y pulsa enviar para completar el contacto.",
+    });
   };
 
   return (
@@ -129,35 +129,44 @@ export default function Contact() {
           {status === "success" ? (
             <div className={styles.success} role="status" aria-live="polite">
               <span className={styles.successIcon} aria-hidden="true">
-                <FiCheckCircle />
+                <FaWhatsapp />
               </span>
               <h3 className={styles.successTitle}>
-                Gracias{values.name ? `, ${values.name.trim()}` : ""}.
+                Ya casi está{values.name ? `, ${values.name.trim()}` : ""}.
               </h3>
               <p className={styles.successText}>
-                Hemos recibido tu mensaje. Revisaremos los detalles y te
-                responderemos con los siguientes pasos.
+                Hemos preparado tu mensaje en WhatsApp. Solo tienes que pulsar{" "}
+                <strong>Enviar</strong> en la conversación. Si no se abrió
+                automáticamente, usa el botón de abajo.
               </p>
-              <button
-                type="button"
-                className={styles.reset}
-                onClick={() => {
-                  setValues(initialValues);
-                  setErrors({});
-                  setSubmitError("");
-                  setStatus("idle");
-                }}
-              >
-                Enviar otro mensaje
-              </button>
+              <div className={styles.successActions}>
+                {whatsappUrl && (
+                  <a
+                    className={styles.whatsappLink}
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <FaWhatsapp aria-hidden="true" />
+                    Abrir WhatsApp
+                  </a>
+                )}
+                <button
+                  type="button"
+                  className={styles.reset}
+                  onClick={() => {
+                    setValues(initialValues);
+                    setErrors({});
+                    setWhatsappUrl("");
+                    setStatus("idle");
+                  }}
+                >
+                  Escribir otro mensaje
+                </button>
+              </div>
             </div>
           ) : (
-            <form
-              className={styles.form}
-              onSubmit={handleSubmit}
-              noValidate
-              aria-busy={status === "sending"}
-            >
+            <form className={styles.form} onSubmit={handleSubmit} noValidate>
               <div className={styles.field}>
                 <label className={styles.label} htmlFor="name">
                   Nombre
@@ -238,20 +247,12 @@ export default function Contact() {
                 )}
               </div>
 
-              {submitError && (
-                <p className={styles.submitError} role="alert">
-                  {submitError}
-                </p>
-              )}
-
               <div className={styles.actions}>
                 <p className={styles.note}>
-                  Sin compromiso. Solo usaremos tus datos para responder a tu
-                  mensaje.
+                  Al enviar se abrirá WhatsApp con tu mensaje listo. Sin
+                  compromiso.
                 </p>
-                <Button type="submit" disabled={status === "sending"}>
-                  {status === "sending" ? "Enviando…" : "Enviar mensaje"}
-                </Button>
+                <Button type="submit">Enviar por WhatsApp</Button>
               </div>
             </form>
           )}

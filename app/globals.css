@@ -170,3 +170,9 @@ section[id] {
     scroll-behavior: auto !important;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-gsap-hidden] {
+    opacity: 0;
+  }
+}

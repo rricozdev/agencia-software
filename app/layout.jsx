@@ -1,6 +1,7 @@
 import "./globals.css";
 import { archivo, openSans } from "./fonts";
 import ScrollToTop from "@/components/ui/ScrollToTop";
+import { ToastProvider } from "@/components/ui/Toast";
 
 const title = "Zenkro — Diseño y desarrollo web";
 const description =
@@ -60,13 +61,24 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="es" className={`${archivo.variable} ${openSans.variable}`}>
+    <html
+      lang="es"
+      className={`${archivo.variable} ${openSans.variable}`}
+      suppressHydrationWarning
+    >
       <body>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js');",
+          }}
+        />
         <a className="skipLink" href="#contenido">
           Saltar al contenido
         </a>
-        {children}
-        <ScrollToTop />
+        <ToastProvider>
+          {children}
+          <ScrollToTop />
+        </ToastProvider>
       </body>
     </html>
   );

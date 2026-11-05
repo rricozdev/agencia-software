@@ -2,7 +2,7 @@ import Link from "next/link";
 import { FiArrowUp } from "react-icons/fi";
 import { FaFacebookF, FaLinkedinIn, FaWhatsapp } from "react-icons/fa6";
 import Logo from "@/components/brand/Logo";
-import { navLinks, services } from "@/data/site";
+import { navLinks, services, site } from "@/data/site";
 import styles from "./Footer.module.css";
 
 const socialLinks = [
@@ -18,7 +18,7 @@ const socialLinks = [
   },
   {
     label: "WhatsApp",
-    href: "https://wa.me/573115201344",
+    href: `https://wa.me/${site.whatsapp}`,
     Icon: FaWhatsapp,
   },
 ];
