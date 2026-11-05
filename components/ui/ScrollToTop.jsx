@@ -2,21 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import { FiArrowUp } from "react-icons/fi";
-import { useReducedMotion } from "framer-motion";
+import { gsap } from "@/components/animation/gsap";
 import styles from "./ScrollToTop.module.css";
 
-const SCROLL_DURATION = 1000;
-
-const easeInOutCubic = (progress) =>
-  progress < 0.5
-    ? 4 * progress * progress * progress
-    : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+const SCROLL_DURATION = 0.9;
 
 export default function ScrollToTop() {
   const [isVisible, setIsVisible] = useState(false);
-  const reduceMotion = useReducedMotion();
-  const animationRef = useRef(null);
-  const previousBehaviorRef = useRef("");
+  const tweenRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => setIsVisible(window.scrollY > 480);
@@ -26,45 +19,33 @@ export default function ScrollToTop() {
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
-      if (animationRef.current) {
-        cancelAnimationFrame(animationRef.current);
-      }
-      document.documentElement.style.scrollBehavior = previousBehaviorRef.current;
+      tweenRef.current?.kill();
     };
   }, []);
 
   const scrollToTop = () => {
-    if (reduceMotion) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       window.scrollTo({ top: 0, behavior: "auto" });
       return;
     }
 
     const root = document.documentElement;
-    const startPosition = window.scrollY;
-    const startTime = performance.now();
-
-    if (animationRef.current) {
-      cancelAnimationFrame(animationRef.current);
-    }
-
-    previousBehaviorRef.current = root.style.scrollBehavior;
+    const previousBehavior = root.style.scrollBehavior;
     root.style.scrollBehavior = "auto";
 
-    const animate = (time) => {
-      const progress = Math.min((time - startTime) / SCROLL_DURATION, 1);
-      const easedProgress = easeInOutCubic(progress);
-
-      window.scrollTo(0, startPosition * (1 - easedProgress));
-
-      if (progress < 1) {
-        animationRef.current = requestAnimationFrame(animate);
-      } else {
-        root.style.scrollBehavior = previousBehaviorRef.current;
-        animationRef.current = null;
-      }
-    };
-
-    animationRef.current = requestAnimationFrame(animate);
+    tweenRef.current?.kill();
+    tweenRef.current = gsap.to(window, {
+      scrollTo: 0,
+      duration: SCROLL_DURATION,
+      ease: "power2.inOut",
+      overwrite: true,
+      onComplete: () => {
+        root.style.scrollBehavior = previousBehavior;
+      },
+      onInterrupt: () => {
+        root.style.scrollBehavior = previousBehavior;
+      },
+    });
   };
 
   return (

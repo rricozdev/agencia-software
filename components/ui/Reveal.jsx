@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
+import { gsap, useGSAP } from "@/components/animation/gsap";
 import styles from "./Reveal.module.css";
 
 export default function Reveal({
@@ -11,32 +12,50 @@ export default function Reveal({
   as = "div",
   id,
 }) {
-  const reduceMotion = useReducedMotion();
-  const MotionTag = motion[as] || motion.div;
+  const ref = useRef(null);
+  const Tag = as;
 
-  if (reduceMotion) {
-    const Tag = as;
-    return (
-      <Tag className={className} id={id}>
-        {children}
-      </Tag>
-    );
-  }
+  useGSAP(
+    () => {
+      const element = ref.current;
+
+      if (!element) {
+        return;
+      }
+
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          element,
+          { autoAlpha: 0, y: distance },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.75,
+            delay,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: element,
+              start: "top 88%",
+              once: true,
+            },
+          }
+        );
+      });
+
+      return () => mm.revert();
+    },
+    { scope: ref, dependencies: [delay, distance] }
+  );
 
   return (
-    <MotionTag
-      id={id}
+    <Tag
+      ref={ref}
       className={`${styles.reveal} ${className}`}
-      initial={{ opacity: 0, y: distance }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
-      transition={{
-        duration: 0.65,
-        delay,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+      id={id}
     >
       {children}
-    </MotionTag>
+    </Tag>
   );
 }
