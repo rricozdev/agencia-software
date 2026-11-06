@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { FiArrowUp } from "react-icons/fi";
 import { gsap } from "@/components/animation/gsap";
+import { getLenis } from "@/components/animation/lenis";
 import styles from "./ScrollToTop.module.css";
 
 const SCROLL_DURATION = 0.9;
@@ -26,6 +27,17 @@ export default function ScrollToTop() {
   const scrollToTop = () => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+
+    const lenis = getLenis();
+
+    if (lenis) {
+      tweenRef.current?.kill();
+      lenis.scrollTo(0, {
+        duration: 1.1,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      });
       return;
     }
 

@@ -171,6 +171,15 @@ section[id] {
   }
 }
 
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html.js [data-gsap-hidden] {
     opacity: 0;

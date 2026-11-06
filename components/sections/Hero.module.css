@@ -66,6 +66,16 @@
   display: block;
 }
 
+.line {
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.lineInner {
+  transform-origin: left bottom;
+}
+
 .lead {
   max-width: 520px;
   margin-bottom: 38px;

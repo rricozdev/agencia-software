@@ -71,6 +71,7 @@ export default function MobileMenu({ onClose, returnFocus }) {
       id="mobile-menu"
       ref={panelRef}
       className={styles.overlay}
+      data-lenis-prevent
       role="dialog"
       aria-modal="true"
       aria-label="Menú de navegación"

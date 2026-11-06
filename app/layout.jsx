@@ -1,5 +1,6 @@
 import "./globals.css";
 import { archivo, openSans } from "./fonts";
+import SmoothScroll from "@/components/animation/SmoothScroll";
 import ScrollToTop from "@/components/ui/ScrollToTop";
 import { ToastProvider } from "@/components/ui/Toast";
 
@@ -76,6 +77,7 @@ export default function RootLayout({ children }) {
           Saltar al contenido
         </a>
         <ToastProvider>
+          <SmoothScroll />
           {children}
           <ScrollToTop />
         </ToastProvider>
