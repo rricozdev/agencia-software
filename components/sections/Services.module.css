@@ -52,17 +52,34 @@
 }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-height: 356px;
+  overflow: hidden;
   padding: 36px 38px 30px;
   background: var(--white);
   scroll-margin-top: calc(var(--nav-height) + 16px);
   transition: background-color 0.3s var(--ease-out);
 }
 
+.card::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--sky-deep);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-out);
+}
+
 .card:hover {
   background: var(--sky-soft);
+}
+
+.card:hover::after {
+  transform: scaleX(1);
 }
 
 .cardBody {
@@ -70,15 +87,30 @@
 }
 
 .icon {
-  display: block;
-  margin-bottom: 26px;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 24px;
+  border: 1px solid var(--ink-line);
+  border-radius: 50%;
   color: var(--ink);
+  transition:
+    background-color 0.3s var(--ease-out),
+    color 0.3s var(--ease-out),
+    transform 0.3s var(--ease-out);
 }
 
 .icon svg {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   stroke-width: 1.4;
+}
+
+.card:hover .icon {
+  background: var(--ink);
+  color: var(--cream);
+  transform: translateY(-3px);
 }
 
 .cardTitle {
