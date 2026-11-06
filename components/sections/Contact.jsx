@@ -5,6 +5,7 @@ import { FaWhatsapp } from "react-icons/fa6";
 import Button from "@/components/ui/Button";
 import Reveal from "@/components/ui/Reveal";
 import { useToast } from "@/components/ui/Toast";
+import { gsap, SplitText, useGSAP } from "@/components/animation/gsap";
 import { site } from "@/data/site";
 import styles from "./Contact.module.css";
 
@@ -40,7 +41,62 @@ export default function Contact() {
   const [status, setStatus] = useState("idle");
   const [whatsappUrl, setWhatsappUrl] = useState("");
   const fieldRefs = useRef({});
+  const sectionRef = useRef(null);
+  const headRef = useRef(null);
+  const titleRef = useRef(null);
   const { toast } = useToast();
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const title = SplitText.create(titleRef.current, {
+          type: "lines",
+          mask: "lines",
+          aria: "auto",
+          autoSplit: true,
+        });
+
+        const timeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: headRef.current,
+            start: "top 82%",
+            once: true,
+          },
+        });
+
+        timeline
+          .fromTo(
+            headRef.current,
+            { autoAlpha: 0, y: 22 },
+            { autoAlpha: 1, y: 0, duration: 0.8 }
+          )
+          .fromTo(
+            title.lines,
+            { yPercent: 112 },
+            {
+              yPercent: 0,
+              duration: 0.9,
+              stagger: 0.07,
+              ease: "power4.out",
+            },
+            0.12
+          )
+          .fromTo(
+            "[data-contact-meta]",
+            { autoAlpha: 0, y: 14 },
+            { autoAlpha: 1, y: 0, duration: 0.65, stagger: 0.08 },
+            0.2
+          );
+
+        return () => title.revert();
+      });
+
+      return () => mm.revert();
+    },
+    { scope: sectionRef }
+  );
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -109,21 +165,24 @@ export default function Contact() {
 
   return (
     <section
+      ref={sectionRef}
       className={styles.section}
       id="contacto"
       aria-labelledby="contact-title"
     >
       <div className="container">
-        <Reveal className={styles.head}>
-          <p className={styles.eyebrow}>Contacto</p>
-          <h2 id="contact-title" className={styles.title}>
+        <div ref={headRef} className={styles.head} data-gsap-hidden>
+          <p className={styles.eyebrow} data-contact-meta data-gsap-hidden>
+            Contacto
+          </p>
+          <h2 id="contact-title" ref={titleRef} className={styles.title}>
             ¿Hacemos algo memorable?
           </h2>
-          <p className={styles.lead}>
+          <p className={styles.lead} data-contact-meta data-gsap-hidden>
             Cuéntanos qué tienes en mente. Te responderemos con una propuesta
             clara para empezar.
           </p>
-        </Reveal>
+        </div>
 
         <Reveal className={styles.formWrap} delay={0.08} distance={16}>
           {status === "success" ? (
