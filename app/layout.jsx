@@ -1,6 +1,7 @@
 import "./globals.css";
 import { archivo, openSans } from "./fonts";
 import SmoothScroll from "@/components/animation/SmoothScroll";
+import ChatWidget from "@/components/chat/ChatWidget";
 import ScrollToTop from "@/components/ui/ScrollToTop";
 import { ToastProvider } from "@/components/ui/Toast";
 
@@ -80,6 +81,7 @@ export default function RootLayout({ children }) {
           <SmoothScroll />
           {children}
           <ScrollToTop />
+          <ChatWidget />
         </ToastProvider>
       </body>
     </html>

@@ -1,7 +1,7 @@
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: var(--space-2-5);
   color: var(--ink);
   line-height: 1;
 }
@@ -11,11 +11,10 @@
 }
 
 .mark {
-  width: 31px;
-  height: 31px;
+  width: 28px;
+  height: 28px;
   flex: none;
   color: var(--sky-deep);
-  transition: transform 0.35s var(--ease-out);
 }
 
 .light .mark {
@@ -24,10 +23,10 @@
 
 .word {
   font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 600;
+  font-size: var(--logo-size);
+  font-weight: 700;
   font-stretch: 96%;
-  letter-spacing: 0.17em;
+  letter-spacing: 0.14em;
   line-height: 1;
   transform: translateY(1px);
   white-space: nowrap;
@@ -42,38 +41,34 @@
 }
 
 .large {
-  gap: 16px;
+  gap: var(--space-3-5);
 }
 
 .large .mark {
-  width: 42px;
-  height: 42px;
+  width: 38px;
+  height: 38px;
 }
 
 .large .word {
-  font-size: 25px;
-  letter-spacing: 0.18em;
+  font-size: var(--logo-size-lg);
+  letter-spacing: 0.15em;
 }
 
 .logoLink {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 6px 2px;
-}
-
-.logoLink:hover .mark {
-  transform: translate(3px, -2px);
+  padding: var(--space-1-5) 2px;
 }
 
 @media (max-width: 520px) {
   .mark {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
   }
 
   .word {
-    font-size: 15px;
-    letter-spacing: 0.14em;
+    font-size: var(--logo-size-sm);
+    letter-spacing: 0.12em;
   }
 }

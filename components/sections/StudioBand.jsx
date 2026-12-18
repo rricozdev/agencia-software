@@ -1,122 +1,26 @@
-"use client";
-
-import { useRef } from "react";
+import { ArrowRightIcon } from "lucide-react";
 import Logo from "@/components/brand/Logo";
-import ArrowLink from "@/components/ui/ArrowLink";
-import { gsap, SplitText, useGSAP } from "@/components/animation/gsap";
+import Button from "@/components/ui/Button";
+import Reveal from "@/components/ui/Reveal";
 import styles from "./StudioBand.module.css";
 
-const disciplines = [
-  { number: "01", label: "Diseño" },
-  { number: "02", label: "Desarrollo" },
-  { number: "03", label: "Tiendas" },
-  { number: "04", label: "Contenido" },
-];
+const disciplines = ["Diseño", "Desarrollo", "Tiendas", "Contenido"];
 
 export default function StudioBand() {
-  const sectionRef = useRef(null);
-  const panelRef = useRef(null);
-  const statementRef = useRef(null);
-  const titleRef = useRef(null);
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const statement = SplitText.create(statementRef.current, {
-          type: "lines",
-          mask: "lines",
-          aria: "auto",
-          autoSplit: true,
-        });
-        const title = SplitText.create(titleRef.current, {
-          type: "lines",
-          mask: "lines",
-          aria: "auto",
-          autoSplit: true,
-        });
-
-        const timeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: panelRef.current,
-            start: "top 80%",
-            once: true,
-          },
-        });
-
-        timeline
-          .fromTo(
-            panelRef.current,
-            { autoAlpha: 0, y: 28 },
-            { autoAlpha: 1, y: 0, duration: 0.9, ease: "power3.out" }
-          )
-          .fromTo(
-            statement.lines,
-            { yPercent: 110 },
-            {
-              yPercent: 0,
-              duration: 0.9,
-              stagger: 0.07,
-              ease: "power4.out",
-            },
-            0.18
-          )
-          .fromTo(
-            title.lines,
-            { yPercent: 110 },
-            {
-              yPercent: 0,
-              duration: 0.85,
-              stagger: 0.07,
-              ease: "power4.out",
-            },
-            0.3
-          )
-          .fromTo(
-            "[data-discipline]",
-            { autoAlpha: 0, y: 14 },
-            {
-              autoAlpha: 1,
-              y: 0,
-              duration: 0.6,
-              stagger: 0.07,
-            },
-            0.42
-          )
-          .fromTo(
-            "[data-studio-copy]",
-            { autoAlpha: 0, y: 14 },
-            { autoAlpha: 1, y: 0, duration: 0.65 },
-            0.45
-          );
-
-        return () => {
-          statement.revert();
-          title.revert();
-        };
-      });
-
-      return () => mm.revert();
-    },
-    { scope: sectionRef }
-  );
-
   return (
     <section
-      ref={sectionRef}
       className={styles.section}
       id="estudio"
       aria-labelledby="studio-title"
     >
       <div className="container">
-        <div ref={panelRef} className={styles.panel} data-gsap-hidden>
+        <Reveal className={styles.panel} distance={14}>
           <div className={styles.brandSide}>
             <div className={styles.lockup}>
-              <Logo large />
+              <Logo large light />
             </div>
 
-            <p ref={statementRef} className={styles.statement}>
+            <p className={styles.statement}>
               Un estudio independiente para marcas que quieren crecer en lo
               digital sin perder su carácter.
             </p>
@@ -125,15 +29,9 @@ export default function StudioBand() {
               className={styles.disciplines}
               aria-label="Disciplinas del estudio"
             >
-              {disciplines.map((item) => (
-                <li
-                  key={item.label}
-                  className={styles.discipline}
-                  data-discipline
-                  data-gsap-hidden
-                >
-                  <span className={styles.number}>{item.number}</span>
-                  <span className={styles.label}>{item.label}</span>
+              {disciplines.map((label) => (
+                <li key={label} className={styles.discipline}>
+                  <span className={styles.label}>{label}</span>
                 </li>
               ))}
             </ul>
@@ -142,20 +40,23 @@ export default function StudioBand() {
           <div className={styles.info}>
             <div className={styles.infoBody}>
               <p className={styles.eyebrow}>El estudio</p>
-              <h2 id="studio-title" ref={titleRef} className={styles.title}>
+              <h2 id="studio-title" className={styles.title}>
                 Diseño y código, sin atajos.
               </h2>
-              <p className={styles.text} data-studio-copy data-gsap-hidden>
+              <p className={styles.text}>
                 Trabajamos de cerca contigo para construir una presencia
                 digital coherente, rápida y fácil de mantener. Del primer
                 boceto al último detalle.
               </p>
             </div>
-            <ArrowLink href="#servicios" tone="sky">
-              Nuestro enfoque
-            </ArrowLink>
+            <div className={styles.infoAction}>
+              <Button href="#servicios" className={styles.infoButton}>
+                Nuestro enfoque
+                <ArrowRightIcon aria-hidden="true" />
+              </Button>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

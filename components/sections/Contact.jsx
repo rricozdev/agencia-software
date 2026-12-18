@@ -5,7 +5,6 @@ import { FaWhatsapp } from "react-icons/fa6";
 import Button from "@/components/ui/Button";
 import Reveal from "@/components/ui/Reveal";
 import { useToast } from "@/components/ui/Toast";
-import { gsap, SplitText, useGSAP } from "@/components/animation/gsap";
 import { site } from "@/data/site";
 import styles from "./Contact.module.css";
 
@@ -35,68 +34,41 @@ function openWhatsApp(url) {
   link.remove();
 }
 
+function validateField(name, rawValue) {
+  const value = rawValue.trim();
+
+  if (name === "name") {
+    if (!value) return "Escribe tu nombre.";
+    if (value.length < 2) return "El nombre es demasiado corto.";
+    return undefined;
+  }
+
+  if (name === "email") {
+    if (!value) return "Escribe tu correo electrónico.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
+      return "Revisa el formato del correo electrónico.";
+    }
+    return undefined;
+  }
+
+  if (name === "message") {
+    if (!value) return "Cuéntanos brevemente qué necesitas.";
+    if (value.length < 15) {
+      return "Añade algo más de detalle (mínimo 15 caracteres).";
+    }
+    return undefined;
+  }
+
+  return undefined;
+}
+
 export default function Contact() {
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
   const [whatsappUrl, setWhatsappUrl] = useState("");
   const fieldRefs = useRef({});
-  const sectionRef = useRef(null);
-  const headRef = useRef(null);
-  const titleRef = useRef(null);
   const { toast } = useToast();
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const title = SplitText.create(titleRef.current, {
-          type: "lines",
-          mask: "lines",
-          aria: "auto",
-          autoSplit: true,
-        });
-
-        const timeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: headRef.current,
-            start: "top 82%",
-            once: true,
-          },
-        });
-
-        timeline
-          .fromTo(
-            headRef.current,
-            { autoAlpha: 0, y: 22 },
-            { autoAlpha: 1, y: 0, duration: 0.8 }
-          )
-          .fromTo(
-            title.lines,
-            { yPercent: 112 },
-            {
-              yPercent: 0,
-              duration: 0.9,
-              stagger: 0.07,
-              ease: "power4.out",
-            },
-            0.12
-          )
-          .fromTo(
-            "[data-contact-meta]",
-            { autoAlpha: 0, y: 14 },
-            { autoAlpha: 1, y: 0, duration: 0.65, stagger: 0.08 },
-            0.2
-          );
-
-        return () => title.revert();
-      });
-
-      return () => mm.revert();
-    },
-    { scope: sectionRef }
-  );
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -107,29 +79,20 @@ export default function Contact() {
     }
   };
 
+  const handleBlur = (event) => {
+    const { name, value } = event.target;
+    const error = validateField(name, value);
+
+    setErrors((current) => ({ ...current, [name]: error }));
+  };
+
   const validate = () => {
     const nextErrors = {};
-    const name = values.name.trim();
-    const email = values.email.trim();
-    const message = values.message.trim();
 
-    if (!name) {
-      nextErrors.name = "Escribe tu nombre.";
-    } else if (name.length < 2) {
-      nextErrors.name = "El nombre es demasiado corto.";
-    }
-
-    if (!email) {
-      nextErrors.email = "Escribe tu correo electrónico.";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-      nextErrors.email = "Revisa el formato del correo electrónico.";
-    }
-
-    if (!message) {
-      nextErrors.message = "Cuéntanos brevemente qué necesitas.";
-    } else if (message.length < 15) {
-      nextErrors.message = "Añade algo más de detalle (mínimo 15 caracteres).";
-    }
+    ["name", "email", "message"].forEach((field) => {
+      const error = validateField(field, values[field]);
+      if (error) nextErrors[field] = error;
+    });
 
     return nextErrors;
   };
@@ -154,37 +117,44 @@ export default function Contact() {
 
     const url = buildWhatsAppUrl(values);
     setWhatsappUrl(url);
-    setStatus("success");
+    setStatus("opening");
+
+    const toastId = toast.loading("Abriendo WhatsApp", {
+      message: "Revisa el mensaje y pulsa enviar para completar el contacto.",
+    });
 
     openWhatsApp(url);
 
-    toast.success("Abriendo WhatsApp", {
-      message: "Revisa el mensaje y pulsa enviar para completar el contacto.",
-    });
+    window.setTimeout(() => {
+      setStatus("success");
+      toast.update(toastId, {
+        type: "success",
+        title: "WhatsApp abierto",
+        message:
+          "Revisa el mensaje y pulsa enviar para completar el contacto.",
+      });
+    }, 250);
   };
 
   return (
     <section
-      ref={sectionRef}
       className={styles.section}
       id="contacto"
       aria-labelledby="contact-title"
     >
-      <div className="container">
-        <div ref={headRef} className={styles.head} data-gsap-hidden>
-          <p className={styles.eyebrow} data-contact-meta data-gsap-hidden>
-            Contacto
-          </p>
-          <h2 id="contact-title" ref={titleRef} className={styles.title}>
+      <div className={`container ${styles.layout}`}>
+        <Reveal className={styles.head} distance={12}>
+          <p className={styles.eyebrow}>Contacto</p>
+          <h2 id="contact-title" className={styles.title}>
             ¿Hacemos algo memorable?
           </h2>
-          <p className={styles.lead} data-contact-meta data-gsap-hidden>
+          <p className={styles.lead}>
             Cuéntanos qué tienes en mente. Te responderemos con una propuesta
             clara para empezar.
           </p>
-        </div>
+        </Reveal>
 
-        <Reveal className={styles.formWrap} delay={0.08} distance={16}>
+        <Reveal className={styles.formWrap} delay={0.08} distance={12}>
           {status === "success" ? (
             <div className={styles.success} role="status" aria-live="polite">
               <span className={styles.successIcon} aria-hidden="true">
@@ -201,7 +171,7 @@ export default function Contact() {
               <div className={styles.successActions}>
                 {whatsappUrl && (
                   <a
-                    className={styles.whatsappLink}
+                    className={`${styles.whatsappLink} maskBtn`}
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -240,6 +210,7 @@ export default function Contact() {
                   type="text"
                   value={values.name}
                   onChange={handleChange}
+                  onBlur={handleBlur}
                   placeholder="Tu nombre"
                   autoComplete="name"
                   aria-required="true"
@@ -267,6 +238,7 @@ export default function Contact() {
                   type="email"
                   value={values.email}
                   onChange={handleChange}
+                  onBlur={handleBlur}
                   placeholder="nombre@empresa.com"
                   autoComplete="email"
                   aria-required="true"
@@ -293,6 +265,7 @@ export default function Contact() {
                   name="message"
                   value={values.message}
                   onChange={handleChange}
+                  onBlur={handleBlur}
                   placeholder="Qué necesitas, en qué punto estás y qué te gustaría conseguir."
                   rows={5}
                   aria-required="true"
@@ -311,7 +284,9 @@ export default function Contact() {
                   Al enviar se abrirá WhatsApp con tu mensaje listo. Sin
                   compromiso.
                 </p>
-                <Button type="submit">Enviar por WhatsApp</Button>
+                <Button type="submit" loading={status === "opening"}>
+                  Enviar por WhatsApp
+                </Button>
               </div>
             </form>
           )}
