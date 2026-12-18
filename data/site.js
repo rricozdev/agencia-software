@@ -1,4 +1,7 @@
 export const site = {
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+    "https://zenkro.com.co",
   whatsapp: "573115201344",
 };
 
