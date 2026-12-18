@@ -4,12 +4,22 @@ import SmoothScroll from "@/components/animation/SmoothScroll";
 import ChatWidget from "@/components/chat/ChatWidget";
 import ScrollToTop from "@/components/ui/ScrollToTop";
 import { ToastProvider } from "@/components/ui/Toast";
+import { site } from "@/data/site";
 
-const title = "Zenkro — Diseño y desarrollo web";
+const siteUrl = site.url;
+const title = "Zenkro — Diseño y desarrollo web a medida";
 const description =
-  "Zenkro es un estudio de diseño y desarrollo web. Creamos sitios a medida, tiendas online e identidades digitales que convierten visitas en clientes.";
+  "Estudio de diseño y desarrollo web. Creamos sitios a medida, tiendas online e identidades digitales que convierten visitas en clientes.";
+const ogImage = {
+  url: "/bg.webp",
+  width: 1672,
+  height: 941,
+  alt: "Zenkro — Diseño y desarrollo web",
+};
 
 export const metadata = {
+  metadataBase: new URL(siteUrl),
+  alternates: { canonical: "/" },
   title,
   description,
   keywords: [
@@ -25,16 +35,19 @@ export const metadata = {
   creator: "Zenkro",
   publisher: "Zenkro",
   openGraph: {
+    url: "/",
     title,
     description,
     locale: "es_ES",
     type: "website",
     siteName: "Zenkro",
+    images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
+    images: [ogImage],
   },
   robots: {
     index: true,
@@ -57,7 +70,7 @@ export const metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#F7EEE0",
+  themeColor: "#101316",
   colorScheme: "light",
 };
 
