@@ -18,7 +18,7 @@ export default function NotFound() {
           Puede que el enlace haya cambiado o que la dirección esté mal
           escrita. Vuelve al inicio para seguir explorando.
         </p>
-        <Link href="/" className={styles.link}>
+        <Link href="/" className={`${styles.link} maskBtn`}>
           Volver al inicio
         </Link>
       </div>

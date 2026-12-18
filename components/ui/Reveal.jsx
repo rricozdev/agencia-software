@@ -32,9 +32,9 @@ export default function Reveal({
           {
             autoAlpha: 1,
             y: 0,
-            duration: 0.75,
+            duration: 0.65,
             delay,
-            ease: "power3.out",
+            ease: "power2.out",
             scrollTrigger: {
               trigger: element,
               start: "top 88%",

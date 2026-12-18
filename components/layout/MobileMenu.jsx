@@ -3,12 +3,13 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { FiArrowRight, FiX } from "react-icons/fi";
+import { FiX } from "react-icons/fi";
 import { navLinks } from "@/data/site";
 import Logo from "@/components/brand/Logo";
+import SlotText from "@/components/ui/SlotText";
 import styles from "./MobileMenu.module.css";
 
-export default function MobileMenu({ onClose, returnFocus }) {
+export default function MobileMenu({ onClose, returnFocus, activeHref }) {
   const panelRef = useRef(null);
   const closeRef = useRef(null);
   const restoreFocusRef = useRef(true);
@@ -85,7 +86,7 @@ export default function MobileMenu({ onClose, returnFocus }) {
         <button
           ref={closeRef}
           type="button"
-          className={styles.close}
+          className={`${styles.close} maskBtnReveal`}
           onClick={onClose}
           aria-label="Cerrar menú"
         >
@@ -99,17 +100,25 @@ export default function MobileMenu({ onClose, returnFocus }) {
             <motion.li
               key={link.href}
               className={styles.item}
-              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
-                duration: 0.45,
-                delay: reduceMotion ? 0 : 0.08 + index * 0.055,
+                duration: 0.4,
+                delay: reduceMotion ? 0 : 0.06 + index * 0.045,
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
-              <Link href={link.href} className={styles.link} onClick={handleNavigate}>
-                <span className={styles.number}>0{index + 1}</span>
-                <span>{link.label}</span>
+              <Link
+                href={link.href}
+                className={`${styles.link} ${
+                  activeHref === link.href ? styles.linkActive : ""
+                }`}
+                aria-current={
+                  activeHref === link.href ? "location" : undefined
+                }
+                onClick={handleNavigate}
+              >
+                <SlotText text={link.label} />
               </Link>
             </motion.li>
           ))}
@@ -120,7 +129,6 @@ export default function MobileMenu({ onClose, returnFocus }) {
         <p className={styles.note}>Diseño y desarrollo web con criterio técnico y atención al detalle.</p>
         <Link href="#contacto" className={styles.contact} onClick={handleNavigate}>
           Hablemos de tu proyecto
-          <FiArrowRight aria-hidden="true" />
         </Link>
       </div>
     </motion.div>

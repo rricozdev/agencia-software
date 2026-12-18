@@ -1,25 +1,23 @@
 import Link from "next/link";
-import { FiArrowDown, FiArrowRight } from "react-icons/fi";
 import styles from "./Button.module.css";
 
 export default function Button({
   href,
   children,
   variant = "dark",
-  shape = "rect",
-  icon = "arrow",
   uppercase = false,
+  loading = false,
+  disabled = false,
   className = "",
   type = "button",
   ...rest
 }) {
-  const Icon = icon === false ? null : icon === "down" ? FiArrowDown : FiArrowRight;
-
   const classes = [
     styles.button,
+    "maskBtn",
     styles[variant],
-    styles[shape],
     uppercase ? styles.uppercase : "",
+    loading ? styles.loading : "",
     className,
   ]
     .filter(Boolean)
@@ -27,12 +25,8 @@ export default function Button({
 
   const content = (
     <>
+      {loading && <span className={styles.spinner} aria-hidden="true" />}
       <span className={styles.label}>{children}</span>
-      {Icon && (
-        <span className={styles.icon} aria-hidden="true">
-          <Icon />
-        </span>
-      )}
     </>
   );
 
@@ -45,7 +39,13 @@ export default function Button({
   }
 
   return (
-    <button type={type} className={classes} {...rest}>
+    <button
+      type={type}
+      className={classes}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      {...rest}
+    >
       {content}
     </button>
   );
