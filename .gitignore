@@ -15,3 +15,5 @@ npm-debug.log*
 .wrangler
 .dev.vars*
 !.dev.vars.example
+
+/deepseek-chat.txt
