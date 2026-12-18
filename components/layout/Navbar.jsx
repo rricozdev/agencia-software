@@ -6,24 +6,44 @@ import { FiMenu } from "react-icons/fi";
 import { navLinks } from "@/data/site";
 import { LogoLink } from "@/components/brand/Logo";
 import Button from "@/components/ui/Button";
+import SlotText from "@/components/ui/SlotText";
 import MobileMenu from "./MobileMenu";
 import styles from "./Navbar.module.css";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeHref, setActiveHref] = useState(navLinks[0].href);
   const menuButtonRef = useRef(null);
   const reduceMotion = useReducedMotion();
 
   const closeMenu = useCallback(() => setIsOpen(false), []);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 12);
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 12);
+
+      const marker = window.innerHeight * 0.35;
+      let current = navLinks[0].href;
+
+      navLinks.forEach((link) => {
+        const section = document.querySelector(link.href);
+        if (section && section.getBoundingClientRect().top <= marker) {
+          current = link.href;
+        }
+      });
+
+      setActiveHref(current);
+    };
 
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
 
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
   }, []);
 
   return (
@@ -39,8 +59,16 @@ export default function Navbar() {
             <ul className={styles.navList}>
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <a className={styles.navLink} href={link.href}>
-                    {link.label}
+                  <a
+                    className={`${styles.navLink} ${
+                      activeHref === link.href ? styles.navLinkActive : ""
+                    }`}
+                    href={link.href}
+                    aria-current={
+                      activeHref === link.href ? "location" : undefined
+                    }
+                  >
+                    <SlotText text={link.label} />
                   </a>
                 </li>
               ))}
@@ -60,11 +88,15 @@ export default function Navbar() {
           </button>
 
           <div className={styles.brand}>
-            <LogoLink />
+            <LogoLink light={!isScrolled} />
           </div>
 
           <div className={styles.cta}>
-            <Button href="#contacto" className={styles.navCta} icon={false}>
+            <Button
+              href="#contacto"
+              variant={isScrolled ? "dark" : "amber"}
+              className={styles.navCta}
+            >
               Hablemos
             </Button>
           </div>
@@ -77,6 +109,7 @@ export default function Navbar() {
             key="mobile-menu"
             onClose={closeMenu}
             returnFocus={menuButtonRef}
+            activeHref={activeHref}
           />
         )}
       </AnimatePresence>

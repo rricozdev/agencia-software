@@ -62,7 +62,7 @@ function ToastItem({ toast, onDismiss, reduceMotion }) {
 
       <button
         type="button"
-        className={styles.close}
+        className={`${styles.close} maskBtnReveal`}
         onClick={() => onDismiss(toast.id)}
         aria-label="Cerrar notificación"
       >

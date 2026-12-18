@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { FiArrowUp } from "react-icons/fi";
 import { FaFacebookF, FaLinkedinIn, FaWhatsapp } from "react-icons/fa6";
 import Logo from "@/components/brand/Logo";
 import { navLinks, services, site } from "@/data/site";
@@ -81,7 +80,6 @@ export default function Footer() {
               <li>
                 <Link href="#inicio" className={styles.backToTop}>
                   Volver arriba
-                  <FiArrowUp aria-hidden="true" />
                 </Link>
               </li>
             </ul>
@@ -95,7 +93,7 @@ export default function Footer() {
               <a
                 key={label}
                 href={href}
-                className={styles.socialLink}
+                className={`${styles.socialLink} maskBtnReveal`}
                 aria-label={label}
                 target="_blank"
                 rel="noopener noreferrer"

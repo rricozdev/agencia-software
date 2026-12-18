@@ -1,70 +1,57 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: stretch;
 }
 
 .card {
   display: flex;
   flex-direction: column;
-  min-height: 356px;
+  min-width: 0;
+  padding: clamp(26px, 2.6vw, 36px) clamp(24px, 2.6vw, 36px) clamp(30px, 3vw, 40px);
+  border-right: 1px solid var(--ink-line);
 }
 
-.ink {
-  --card-fg: var(--cream);
-  background: var(--ink);
+.card:first-child {
+  padding-left: 0;
 }
 
-.amber {
-  --card-fg: var(--ink);
-  background: var(--amber);
+.card:last-child {
+  padding-right: 0;
+  border-right: 0;
 }
 
+.ink,
+.amber,
 .sky {
-  --card-fg: var(--white);
-  background: var(--sky-deep);
+  --card-fg: var(--ink);
 }
 
 .body {
   flex: 1;
-  padding: 38px 38px 34px;
+  margin-bottom: var(--space-6);
 }
 
 .title {
-  margin-bottom: 18px;
+  margin-bottom: var(--space-3);
   font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 500;
-  font-stretch: 94%;
-  line-height: 1.25;
-  letter-spacing: 0.005em;
-  text-transform: uppercase;
+  font-size: var(--heading-xs);
+  font-weight: 600;
+  font-stretch: 92%;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
   color: var(--card-fg);
 }
 
 .text {
-  font-size: 16px;
-  line-height: 1.68;
-  color: var(--card-fg);
-  opacity: 1;
+  max-width: 38ch;
+  font-size: var(--text-md);
+  line-height: 1.65;
+  color: var(--ink-soft);
 }
 
 .link {
+  align-self: flex-start;
   margin-top: auto;
-}
-
-@media (max-width: 1200px) {
-  .body {
-    padding: 32px 30px 30px;
-  }
-
-  .title {
-    font-size: 21px;
-  }
-
-  .text {
-    font-size: 15px;
-  }
 }
 
 @media (max-width: 860px) {
@@ -72,33 +59,24 @@
     grid-template-columns: 1fr;
   }
 
-  .card {
-    min-height: 0;
-    border-radius: 5px;
-    overflow: hidden;
+  .card,
+  .card:first-child,
+  .card:last-child {
+    padding: var(--space-6) 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--ink-line);
+  }
+
+  .card:last-child {
+    border-bottom: 0;
+    padding-bottom: var(--space-2);
   }
 
   .body {
-    padding: 30px 26px 28px;
-  }
-
-  .title {
-    font-size: 21px;
-    margin-bottom: 12px;
+    margin-bottom: 18px;
   }
 
   .text {
-    font-size: 16px;
-  }
-}
-
-@media (max-width: 520px) {
-  .body {
-    padding: 26px 22px 24px;
-  }
-
-  .text {
-    font-size: 15px;
-    line-height: 1.65;
+    max-width: 54ch;
   }
 }

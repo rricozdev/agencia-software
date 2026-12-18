@@ -16,7 +16,9 @@ export default function Projects() {
 
       <div className="container">
         <Reveal className={styles.more} distance={16}>
-          <Button href="#contacto">Cuéntanos tu idea</Button>
+          <Button href="#contacto" variant="amber">
+            Cuéntanos tu idea
+          </Button>
         </Reveal>
       </div>
     </section>

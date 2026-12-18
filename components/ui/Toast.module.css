@@ -5,7 +5,7 @@
   z-index: 300;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-2-5);
   width: min(400px, calc(100vw - 32px));
   margin: 0;
   padding: 0;
@@ -18,13 +18,12 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: start;
-  gap: 12px;
-  padding: 16px 16px 16px 18px;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) var(--space-4) 18px;
   border: 1px solid var(--ink-line);
   border-left: 3px solid var(--ink);
   border-radius: var(--radius);
   background: var(--white);
-  box-shadow: 0 18px 40px -18px rgba(23, 20, 17, 0.45);
   pointer-events: auto;
 }
 
@@ -47,7 +46,7 @@
 }
 
 .title {
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 700;
   line-height: 1.4;
   color: var(--ink);
@@ -55,19 +54,21 @@
 
 .message {
   margin-top: 3px;
-  font-size: 13px;
+  font-size: var(--text-xs);
   line-height: 1.5;
   color: var(--ink-soft);
   overflow-wrap: anywhere;
 }
 
 .close {
+  --mask-hover-bg: var(--cream);
+
   display: grid;
   place-items: center;
   width: 24px;
   height: 24px;
   margin: -2px -2px 0 0;
-  border-radius: 50%;
+  border-radius: var(--radius-button);
   color: var(--ink-soft);
   transition:
     color 0.2s ease,
@@ -79,8 +80,8 @@
   height: 16px;
 }
 
-.close:hover {
-  background: var(--cream);
+.close:hover,
+.close:focus-visible {
   color: var(--ink);
 }
 

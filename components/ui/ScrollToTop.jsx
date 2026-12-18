@@ -63,7 +63,7 @@ export default function ScrollToTop() {
   return (
     <button
       type="button"
-      className={`${styles.button} ${isVisible ? styles.visible : ""}`}
+      className={`${styles.button} maskBtn ${isVisible ? styles.visible : ""}`}
       onClick={scrollToTop}
       aria-label="Volver arriba"
       tabIndex={isVisible ? 0 : -1}

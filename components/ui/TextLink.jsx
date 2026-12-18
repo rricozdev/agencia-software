@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { FiArrowRight } from "react-icons/fi";
-import styles from "./ArrowLink.module.css";
+import styles from "./TextLink.module.css";
 
-export default function ArrowLink({
+export default function TextLink({
   href = "#contacto",
   children,
   tone = "ink",
@@ -16,9 +15,6 @@ export default function ArrowLink({
       {...rest}
     >
       <span>{children}</span>
-      <span className={styles.circle} aria-hidden="true">
-        <FiArrowRight />
-      </span>
     </Link>
   );
 }

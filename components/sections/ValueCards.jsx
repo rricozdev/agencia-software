@@ -1,5 +1,6 @@
+import { ExternalLinkIcon } from "lucide-react";
 import { values } from "@/data/site";
-import ArrowLink from "@/components/ui/ArrowLink";
+import Button from "@/components/ui/Button";
 import Reveal from "@/components/ui/Reveal";
 import styles from "./ValueCards.module.css";
 
@@ -16,9 +17,14 @@ export default function ValueCards() {
             <h2 className={styles.title}>{value.title}</h2>
             <p className={styles.text}>{value.description}</p>
           </div>
-          <ArrowLink href={value.href} tone={value.tone} className={styles.link}>
+          <Button
+            href={value.href}
+            variant="secondary"
+            className={styles.link}
+          >
             {value.cta}
-          </ArrowLink>
+            <ExternalLinkIcon aria-hidden="true" />
+          </Button>
         </Reveal>
       ))}
     </div>
