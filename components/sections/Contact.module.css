@@ -50,6 +50,22 @@
   color: var(--ink-soft);
 }
 
+.email {
+  display: inline-flex;
+  margin-top: var(--space-4);
+  padding-bottom: var(--space-1);
+  border-bottom: 1px solid currentColor;
+  color: var(--sky-deep);
+  font-size: var(--text-md);
+  font-weight: 600;
+  line-height: 1.4;
+  transition: color var(--duration) var(--ease-out);
+}
+
+.email:hover {
+  color: var(--ink);
+}
+
 .formWrap {
   min-width: 0;
 }

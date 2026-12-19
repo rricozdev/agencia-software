@@ -152,6 +152,9 @@ export default function Contact() {
             Cuéntanos qué tienes en mente. Te responderemos con una propuesta
             clara para empezar.
           </p>
+          <a className={styles.email} href={`mailto:${site.email}`}>
+            {site.email}
+          </a>
         </Reveal>
 
         <Reveal className={styles.formWrap} delay={0.08} distance={12}>
