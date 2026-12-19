@@ -70,6 +70,7 @@ Proyectos publicados:
 ${projectsText}
 
 Contacto:
+- Correo: ${site.email}
 - WhatsApp: ${whatsappUrl}
 - Formulario en la sección Contacto del sitio. Al enviarlo se prepara un mensaje en WhatsApp.`;
 }
