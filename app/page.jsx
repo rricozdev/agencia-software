@@ -24,6 +24,7 @@ function buildStructuredData() {
     image: `${siteUrl}/bg.webp`,
     logo: `${siteUrl}/logo.png`,
     telephone: `+${site.whatsapp}`,
+    email: site.email,
     sameAs: socialLinks,
     knowsAbout: services.map((service) => service.title),
   };
